@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KinoHD — Uy sahifa</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header container">
+    <div class="left">
+      <div class="logo">Kino<span>HD</span></div>
+      <button id="burger" class="burger" aria-label="Menyu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav id="mainNav" class="main-nav" aria-label="Asosiy navigatsiya">
+      <a href="#">Bosh sahifa</a>
+      <a href="#movies">Kinolar</a>
+      <a href="#serials">Seriallar</a>
+      <a href="#genres">Janrlar</a>
+    </nav>
+
+    <div class="right">
+      <input id="searchBox" type="search" placeholder="Qidirish..." aria-label="Qidirish kinolar"/>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container" aria-labelledby="heroTitle">
+    <div class="hero-card">
+      <div class="hero-left">
+        <h1 id="heroTitle">Eng so‘nggi yangi kinolar<br/><span>va seriallar — yuqori sifatda</span></h1>
+        <p>Tez yuklanish, reklamasiz, oson qidiruv va maxsus filtrlar bilan.</p>
+        <div class="hero-actions">
+          <button id="heroPlay" class="play-btn">Ko‘rishni boshlash</button>
+          <a class="cta-link" href="#genres">Janrlarni koʻrish</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-preview" id="heroPreview">
+          <!-- poster overlay -->
+          <img id="heroPoster" src="https://picsum.photos/seed/hero/800/450" alt="Hero poster"/>
+          <div class="rating">9.2</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters / Genres -->
+  <section id="genres" class="container genres-section" aria-label="Janrlar">
+    <h3>Janrlar va filtrlar</h3>
+    <div class="filters">
+      <div class="genre-list" id="genreList">
+        <!-- js populated -->
+      </div>
+      <div class="extra-filters">
+        <select id="yearFilter" aria-label="Yil bo'yicha filtrlash">
+          <option value="">Hammasi</option>
+        </select>
+        <button id="clearFilters" class="small">Tozalash</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOVIES -->
+  <section id="movies" class="movies container" aria-labelledby="moviesTitle">
+    <h2 id="moviesTitle">🔥 Mashhur kinolar</h2>
+    <div class="movie-grid" id="movieList"></div>
+  </section>
+
+  <!-- SERIALS -->
+  <section id="serials" class="movies container" aria-labelledby="serialsTitle">
+    <h2 id="serialsTitle">📺 Mashhur seriallar</h2>
+    <div class="movie-grid" id="serialList"></div>
+  </section>
+
+  <!-- MODAL / PLAYER -->
+  <div id="movieModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="close" id="modalClose" aria-label="Yopish">&times;</button>
+    <div class="player-wrap">
+      <video id="videoPlayer" playsinline controls preload="metadata">
+        <source id="videoSource" src="" type="video/mp4" />
+        Sizning brauzeringiz video tagni qo'llab-quvvatlamaydi.
+      </video>
+
+      <div class="player-controls">
+        <label>
+          Tezlik
+          <select id="playbackRate" title="Video tezligi">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </label>
+
+        <button id="pipBtn" title="Picture-in-Picture">PiP</button>
+        <button id="fsBtn" title="Toʻliq ekran">Fullscreen</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <p>© <span id="yearNow"></span> KinoHD — Hamma huquqlar himoyalangan.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
